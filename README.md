@@ -5,7 +5,9 @@ I'm currently learning **FastAPI** with **Pydantic**, **PostgreSQL** and **Docke
 ## Roadmap
 
 - [x] First FastAPI app and route
-- [ ] Path and query parameters
+- [x] Path and query parameters
+- [x] Error handling with `HTTPException`
+- [ ] Sorting student records
 - [ ] Request and response validation with Pydantic
 - [ ] CRUD API for student records
 - [ ] PostgreSQL database
@@ -13,11 +15,26 @@ I'm currently learning **FastAPI** with **Pydantic**, **PostgreSQL** and **Docke
 
 ## The project: Student API
 
-A small API for managing student records. It's at an early stage: there is one welcome route so far, and `students.json` holds sample data for the next endpoints.
+A small API for student records. It's at an early stage: for now it only reads data, which comes from `students.json`.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/` | Returns a welcome message |
+| GET | `/student` | Returns all students |
+| GET | `/student/{student_id}` | Returns one student, or a 404 error if the ID doesn't exist |
+| GET | `/filter?course=Django` | Returns students in a course (upper or lower case both work); returns everyone if `course` is left out |
+
+Example: `GET /student/S001`
+
+```json
+{
+  "name": "Aarav Sharma",
+  "age": 25,
+  "course": "Django",
+  "marks": 100,
+  "email": "aarav1234@example.com"
+}
+```
 
 ## Run it locally
 
