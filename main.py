@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Path
+from fastapi import FastAPI, HTTPException, Path, Query
 import json
 app = FastAPI()
 
@@ -23,3 +23,14 @@ def get_id(student_id:str = Path(..., description="The ID of the student to retr
             detail="Student not found"
         )
     return data[student_id]
+
+@app.get("/filter")
+def filter_student(course:str = Query(None, description="show only students in this course")):
+    data = get_data()
+    if course is None:
+        return data
+    filtered = {}
+    for student_id, info in data.items():
+        if info["course"].lower() == course.lower():
+            filtered[student_id] = info
+    return filtered
