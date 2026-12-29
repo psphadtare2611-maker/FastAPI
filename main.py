@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Path
 import json
 app = FastAPI()
 
@@ -13,3 +13,13 @@ def get_data():
 @app.get("/student")
 def student():
     return get_data()
+
+@app.get("/student/{student_id}")
+def get_id(student_id:str = Path(..., description="The ID of the student to retrieve")):
+    data = get_data()
+    if student_id not in data:
+        raise HTTPException(
+            status_code=404, 
+            detail="Student not found"
+        )
+    return data[student_id]
