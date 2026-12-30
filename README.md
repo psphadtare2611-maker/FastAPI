@@ -7,7 +7,7 @@ I'm currently learning **FastAPI** with **Pydantic**, **PostgreSQL** and **Docke
 - [x] First FastAPI app and route
 - [x] Path and query parameters
 - [x] Error handling with `HTTPException`
-- [ ] Sorting student records
+- [x] Sorting student records
 - [ ] Request and response validation with Pydantic
 - [ ] CRUD API for student records
 - [ ] PostgreSQL database
